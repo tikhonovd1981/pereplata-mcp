@@ -82,6 +82,17 @@ claude mcp add --transport http pereplata https://pereplata.com.ua/mcp
 
 Pereplata is listed as an MCP connector on Glama: **[glama.ai/mcp/connectors/ua.com.pereplata/pereplata](https://glama.ai/mcp/connectors/ua.com.pereplata/pereplata)** — browse the tools, check the quality score, and test the server online with [MCP Inspector](https://glama.ai/mcp/inspector). It is also published in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=pereplata) as `ua.com.pereplata/pereplata`.
 
+## Tests
+
+The live endpoint is checked by a daily GitHub Actions smoke test (`.github/workflows/smoke.yml`), no dependencies, Node 20+:
+
+```bash
+npm test            # offline: server.json, glama.json and the README tool table
+npm run test:live   # live: HTML page on GET /mcp, 405 for the SSE probe, CORS, initialize, tools/list, tools/call for all 6 tools
+```
+
+Set `PEREPLATA_MCP_URL` to test another deployment.
+
 ## Web Platform & Open Consumer Analytics
 
 - **[Main Grocery Price Search & Basket Optimizer](https://pereplata.com.ua/)**

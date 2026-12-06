@@ -1,0 +1,12 @@
+{
+  "name": "pereplata-mcp",
+  "private": true,
+  "description": "Manifest, docs and live smoke tests for the Pereplata remote MCP server (https://pereplata.com.ua/mcp)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/manifest.test.mjs",
+    "test:live": "node --test --test-concurrency=1 test/live.test.mjs",
+    "test:all": "npm test && npm run test:live"
+  }
+}
