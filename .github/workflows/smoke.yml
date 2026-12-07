@@ -1,0 +1,26 @@
+name: MCP smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '30 7 * * *'   # daily, ~09:30 Kyiv, after the morning price refresh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Manifest and README
+        run: npm test
+      - name: Live server (https://pereplata.com.ua/mcp)
+        run: npm run test:live
