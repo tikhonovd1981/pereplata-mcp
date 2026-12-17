@@ -1,6 +1,6 @@
 // Live smoke tests against the deployed server (default https://pereplata.com.ua/mcp, override with PEREPLATA_MCP_URL).
 // Covers the three scenarios from the /mcp upgrade: the HTML page for browsers, 405 for the SSE probe of MCP clients,
-// and JSON-RPC (initialize → tools/list → tools/call for every tool). Each run makes 6 tool calls — far below the daily limit.
+// and JSON-RPC (initialize → tools/list → tools/call for every tool). Each run makes 4 tool calls — well under the limit of 30 requests a day.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EXPECTED_TOOLS, ENDPOINT } from './tools.mjs';
@@ -67,7 +67,7 @@ test('initialize returns English server info and instructions', async () => {
   assert.match(instructions, /pereplata\.com\.ua/);
 });
 
-test('tools/list has the six tools with English metadata', async () => {
+test('tools/list has the four tools with English metadata', async () => {
   const { tools } = (await rpc('tools/list')).result;
   assert.deepEqual(tools.map(t => t.name).sort(), [...EXPECTED_TOOLS].sort());
   for (const t of tools) {
@@ -97,14 +97,6 @@ test('tools/call: product_by_barcode', async () => {
 
 test('tools/call: get_product', async () => {
   assert.match(await call('get_product', { id: 38865 }), /₴/);
-});
-
-test('tools/call: get_staple_prices', async () => {
-  assert.match(await call('get_staple_prices', { commodity: 'hrechka', city: 'kyiv' }), /₴/);
-});
-
-test('tools/call: get_best_deals', async () => {
-  assert.match(await call('get_best_deals', { chain: 'silpo' }), /%/);
 });
 
 test('tools/call: list_cities', async () => {
