@@ -51,15 +51,13 @@ claude mcp add --transport http pereplata https://pereplata.com.ua/mcp
 
 ---
 
-## Available Tools (6 Read-Only Tools)
+## Available Tools (4 Read-Only Tools)
 
 | Tool | Description |
 |---|---|
 | `search_prices` | Search grocery and household products by Ukrainian name, brand, or pack size (e.g. `"молоко яготинське 2,6"`, `"гречка"`, `"кава jacobs monarch 250"`). Returns up to 5 most widespread items with cheapest chain, per-chain UAH prices, active promotions with end dates, multi-buy discounts, and product links. Supports optional `city` slug filter. |
 | `product_by_barcode` | Exact cross-chain price lookup by EAN barcode (`8–14` digits, e.g. `"4823005209379"`), showing current UAH prices and active discounts across Ukrainian supermarkets (optionally filtered by `city`). |
 | `get_product` | Retrieve full per-chain prices, promotions, and unit details by Pereplata product ID (`https://pereplata.com.ua/product/<id>`), optionally filtered by `city`. |
-| `get_staple_prices` | Today's lowest and typical price per kg / litre / 10 eggs of a staple food (buckwheat, rice, flour, sugar, milk, eggs, butter, oil, potatoes, etc.) across chains, the cheapest item in each chain and the 5 cheapest products — one call instead of many searches. Without `commodity` it returns a summary of the main staples. Optional `city`. |
-| `get_best_deals` | Today's biggest **verified** discounts: only promotions where the promo price is lower than the lowest price in the same store before the promotion (fake "old price" deals are excluded). Optional `chain` and `city` filters. |
 | `list_cities` | List all 73 supported Ukrainian cities (`kyiv`, `lviv`, `odesa`, `dnipro`, `kharkiv`, `vinnytsia`, etc.) whose `city` codes filter results to supermarket chains operating in that city. |
 
 > **Query Language Note:** Product titles in Ukrainian retail catalogs are in Ukrainian (with Latin brand names preserved where applicable, e.g., `"кава jacobs monarch 250"`, `"масло селянське 73"`, `"яйця ясенсвіт"`). Alcohol and tobacco items are excluded.
@@ -68,7 +66,6 @@ claude mcp add --transport http pereplata https://pereplata.com.ua/mcp
 
 ## Example Prompts
 
-- *"What are the best real discounts in Silpo today?"*
 - *"How much does buckwheat cost per kg in Kyiv today, and where is it cheapest?"*
 
 - *"Where is Jacobs Monarch 250g coffee cheapest in Kyiv today? Check across Ukrainian supermarkets."*
@@ -88,7 +85,7 @@ The live endpoint is checked by a daily GitHub Actions smoke test (`.github/work
 
 ```bash
 npm test            # offline: server.json, glama.json and the README tool table
-npm run test:live   # live: HTML page on GET /mcp, 405 for the SSE probe, CORS, initialize, tools/list, tools/call for all 6 tools
+npm run test:live   # live: HTML page on GET /mcp, 405 for the SSE probe, CORS, initialize, tools/list, tools/call for all 4 tools
 ```
 
 Set `PEREPLATA_MCP_URL` to test another deployment.
